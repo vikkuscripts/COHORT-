@@ -1,0 +1,27 @@
+<!-- array  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <h1> made a btn </h1>
+  <button onclick="getRecentPost()">show all the posts</button>
+  <div id="posts"></div>
+ 
+</body>
+<script>
+  async function getRecentPost(){
+    const response = await axios.get("https://jsonplaceholder.typicode.com/posts")
+    
+    const arr = response.data;
+    for(let i = 0; i< arr.length; i++){
+    document.getElementById("posts").innerHTML += ("<div>" + arr[i ].title + "</div>");
+    }
+
+  }
+  // getRecentPost();
+
+</script>
+</html>
